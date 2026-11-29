@@ -14,14 +14,12 @@ public class UsuarioSave : IRequestHandler<UsuarioSaveInput, UsuarioSaveOutput>
 {
     private IUsuarioRepository _usuarioRepository;
     private IUnitOfWork _unitOfWork;
-    private IMediator _mediator;
     private IAddPerfilUsuarioRedeService _addPerfilUsuarioRedeService;
 
-    public UsuarioSave(IUsuarioRepository usuarioRepository, IUnitOfWork unitOfWork, IMediator mediator, IAddPerfilUsuarioRedeService addPerfilUsuarioRedeService)
+    public UsuarioSave(IUsuarioRepository usuarioRepository, IUnitOfWork unitOfWork, IAddPerfilUsuarioRedeService addPerfilUsuarioRedeService)
     {
         _usuarioRepository = usuarioRepository;
         _unitOfWork = unitOfWork;
-        _mediator = mediator;
         _addPerfilUsuarioRedeService = addPerfilUsuarioRedeService;
     }
 
