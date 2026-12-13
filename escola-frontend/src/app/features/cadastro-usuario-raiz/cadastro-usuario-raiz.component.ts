@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, inject, output, signal } from '@angular/core';
+import { Component, inject,input, output, signal } from '@angular/core';
 import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 import { UsuarioService } from '../../core/services/usuario.service';
 import { ProblemDetailsResponse } from '../../core/models/problemDetailsResponse';
@@ -18,7 +18,7 @@ function senhasIguais(group: AbstractControl): ValidationErrors | null {
 export class CadastroUsuarioRaizComponent {
   private readonly fb = inject(FormBuilder);
   private readonly usuarioService = inject(UsuarioService);
-
+  readonly redeId = input.required<number>();
   /** Emite o código do usuário raiz criado. */
   readonly concluido = output<number>();
 
@@ -61,6 +61,7 @@ export class CadastroUsuarioRaizComponent {
         email: email!.trim(),
         senha: senha!,
         ehRaiz: true, // usuário raiz do sistema
+        redeId: this.redeId(), 
       })
       .subscribe({
         next: (res) => {

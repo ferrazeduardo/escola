@@ -76,7 +76,7 @@
             {{ successMessage() }}
           </div>
           }
-          <app-cadastro-usuario-raiz (concluido)="onUsuarioCadastrado($event)" />
+          <app-cadastro-usuario-raiz [redeId]="codigoRede() ?? 0" (concluido)="onUsuarioCadastrado($event)" />
         </section>
 
       </div>

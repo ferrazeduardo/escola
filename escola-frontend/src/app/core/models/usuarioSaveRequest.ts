@@ -4,5 +4,6 @@ export interface UsuarioSaveRequest {
   dataNascimento: string; // ISO (yyyy-MM-dd) -> DateTime no backend
   email: string;
   senha: string;
-  ehRaiz: boolean;
+  ehRaiz?: boolean;
+  redeId: number;
 }
