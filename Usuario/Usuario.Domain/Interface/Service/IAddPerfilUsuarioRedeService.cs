@@ -1,9 +1,8 @@
-using System;
-using Usuario.Domain.Entity;
+using domain = Usuario.Domain.Entity;
 
 namespace Usuario.Domain.Interface.Service;
 
 public interface IAddPerfilUsuarioRedeService
 {
-    Task Executar(PerfilUsuarioRede request, CancellationToken cancellationToken);
-}   
+    Task Executar(domain.Usuario usuario, int redeId, int perfilId, CancellationToken cancellationToken);
+}

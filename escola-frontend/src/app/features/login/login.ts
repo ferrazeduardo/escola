@@ -3,7 +3,7 @@ import { Component, inject, signal } from '@angular/core';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import { Router , RouterLink} from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
-import { ApiErrorResponse } from '../../core/models/auth.model';
+import { ProblemDetailsResponse } from '../../core/models/problemDetailsResponse';
 
 @Component({
   selector: 'app-login',
@@ -61,9 +61,9 @@ export class Login {
   }
 
   private resolveError(err: HttpErrorResponse): string {
-    const apiError = err.error as ApiErrorResponse | undefined;
-    if (apiError?.details) {
-      return apiError.details;
+    const apiError = err.error as ProblemDetailsResponse | undefined;
+    if (err.status === 400 && apiError?.detail) {
+      return apiError.detail;
     }
     if (err.status === 0) {
       return 'Não foi possível conectar ao servidor. Verifique sua conexão.';

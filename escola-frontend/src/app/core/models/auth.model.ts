@@ -7,7 +7,3 @@ export interface LoginResponse {
   token: string;
 }
 
-export interface ApiErrorResponse {
-  error: string;
-  details: string;
-}

@@ -1,5 +1,3 @@
-using Rede.Domain.SeedWork;
-
 namespace Rede.Domain.ValueObject;
 
 public class Telefone : SeedWork.ValueObject
@@ -11,19 +9,12 @@ public class Telefone : SeedWork.ValueObject
 
     public Telefone()
     {
-
     }
 
     public string NR_TELEFONE { get; }
 
-    public override int GetHashCode()
-        => NR_TELEFONE.GetHashCode();
-
-    public override bool Equals(SeedWork.ValueObject? obj)
+    protected override IEnumerable<object?> GetEqualityComponents()
     {
-         if (obj is not Telefone other)
-            return false;
-
-        return NR_TELEFONE == other.NR_TELEFONE;
+        yield return NR_TELEFONE;
     }
 }

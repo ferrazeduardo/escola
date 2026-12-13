@@ -11,7 +11,7 @@ public static class DependencyInjection
     {
 
         services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(Assembly.GetExecutingAssembly()));
-        services.AddScoped<ITokenService, TokenService>();
+        services.AddSingleton<ITokenService, TokenService>();
         services.AddScoped<IAddPerfilUsuarioRedeService, AddPerfilUsuarioRedeService>();
         return services;
     }

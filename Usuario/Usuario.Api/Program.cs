@@ -12,7 +12,7 @@ builder.Services.AddSwaggerGen();
 builder.Services.AddControllers();
 builder.Services
         .AddApplication()
-        .AddInfraHttp()
+        .AddInfraHttp(builder.Configuration)
         .AddDataEf(builder.Configuration);
 
 builder.Services.AddCors(options =>

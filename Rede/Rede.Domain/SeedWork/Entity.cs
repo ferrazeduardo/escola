@@ -1,25 +1,28 @@
-
 namespace Rede.Domain.SeedWork;
 
 public abstract class Entity
 {
-    
     public int Id { get; protected set; }
-    
-    // protected Entity() =>
-    //     Id = Guid.NewGuid();
-    
-    public override bool Equals(object obj)
+
+    public bool EhTransiente() => Id == default;
+
+    public override bool Equals(object? obj)
     {
-        if (obj == null || GetType() != obj.GetType())
+        if (obj is not Entity other)
             return false;
 
-        var entity = (Entity)obj;
-        return Id == entity.Id;
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (GetType() != other.GetType())
+            return false;
+
+        if (EhTransiente() || other.EhTransiente())
+            return false;
+
+        return Id == other.Id;
     }
-    
+
     public override int GetHashCode()
-    {
-        return Id.GetHashCode();
-    }
+        => EhTransiente() ? base.GetHashCode() : HashCode.Combine(GetType(), Id);
 }

@@ -1,23 +1,28 @@
-using System;
-
 namespace Academico.Domain.SeedWork;
 
 public abstract class Entity
 {
     public int Id { get; protected set; }
 
+    public bool EhTransiente() => Id == default;
+
     public override bool Equals(object? obj)
     {
-        if (obj == null || GetType() != obj.GetType())
+        if (obj is not Entity other)
             return false;
 
-        var entity = (Entity)obj;
+        if (ReferenceEquals(this, other))
+            return true;
 
-        return Id == entity.Id;
+        if (GetType() != other.GetType())
+            return false;
+
+        if (EhTransiente() || other.EhTransiente())
+            return false;
+
+        return Id == other.Id;
     }
 
     public override int GetHashCode()
-    {
-        return HashCode.Combine(GetType(), Id);
-    }
+        => EhTransiente() ? base.GetHashCode() : HashCode.Combine(GetType(), Id);
 }

@@ -32,7 +32,7 @@ public class Matricular : IRequestHandler<MatricularInput, MatricularOutput>
         try
         {
             (Domain.Entity.Turma turma, Domain.Entity.Pessoa aluno) = await GetAlunoETurma(request, cancellationToken);
-            var unidade = await _unidadeClient.Obter(turma.ID_UNIDADE);
+            var unidade = await _unidadeClient.Obter(turma.ID_UNIDADE, cancellationToken);
 
             NotFoundException.IsNull(unidade, "Unidade não existe");
             NotFoundException.IsNull(turma, "Turma não existe");

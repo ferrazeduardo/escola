@@ -39,7 +39,7 @@ public class GlobalErrorHandlingMiddleware : IExceptionFilter
         {
             details.Title = "Recurso não encontrado";
             details.Detail = exception.Message;
-            details.Status = StatusCodes.Status406NotAcceptable;
+            details.Status = StatusCodes.Status404NotFound;
         }
 
         context.HttpContext.Response.StatusCode = details.Status.Value;

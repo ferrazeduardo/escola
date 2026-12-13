@@ -5,6 +5,10 @@ namespace Usuario.Application.UseCases.Common;
 
 public class PaginetedListInput
 {
+    public PaginetedListInput()
+    {
+    }
+
     public PaginetedListInput(int pagina, int quantidade, string pesquisa, string ordernadacao, SearchOrder order)
     {
         this.pagina = pagina;
@@ -14,9 +18,9 @@ public class PaginetedListInput
         this.order = order;
     }
 
-    public int pagina { get; set; }
-    public int quantidade { get; set; }
-    public string pesquisa { get; set; }
-    public string ordernadacao { get; set; }
+    public int pagina { get; set; } = 1;
+    public int quantidade { get; set; } = 10;
+    public string? pesquisa { get; set; }
+    public string? ordernadacao { get; set; }
     public SearchOrder order { get; set; }
 }

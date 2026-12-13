@@ -77,21 +77,23 @@ public class Usuario : AggregationRoot
             hashDigitado,
             hashSalvo);
 
-        ExcecaoDeDominio.HaError(senhaCriptografada is false, "Usuário não encontrado");
+        ExcecaoDeDominio.HaError(senhaCriptografada is false, "Usuário ou senha inválidos");
     }
 
 
-    List<(int redeId, int perfilId)> redeIdPerfilId = [];
     public List<PerfilUsuarioRede> perfilUsuarioRedes { get; set; } = [];
-
 
     public void AddPerfilUsuarioRede(int redeId, int perfilId)
     {
+        ExcecaoDeDominio.HaError(
+            perfilUsuarioRedes.Any(x => x.ID_REDE == redeId && x.ID_PERFIL == perfilId),
+            "Usuário já possui esse perfil nessa rede");
+
         perfilUsuarioRedes.Add(new PerfilUsuarioRede
         {
             ID_PERFIL = perfilId,
             ID_REDE = redeId,
-            ID_USUARIO = Id
+            Usuario = this
         });
     }
 

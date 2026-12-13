@@ -26,16 +26,16 @@ namespace Usuario.Api.Controllers
             return Ok(response);
         }
 
-        [HttpPost("list")]
+        [HttpGet]
         public async Task<IActionResult> ListarTodos(CancellationToken cancellationToken)
         {
             var response = await _mediator.Send(new ListPerfilInput(), cancellationToken);
             return Ok(response);
         }
-        [HttpPost("get")]
-        public async Task<IActionResult> Get([FromQuery] GetPerfilInput getPerfilInput, CancellationToken cancellationToken)
+        [HttpGet("{id:int}")]
+        public async Task<IActionResult> Get([FromRoute] int id, CancellationToken cancellationToken)
         {
-            var response = await _mediator.Send(getPerfilInput, cancellationToken);
+            var response = await _mediator.Send(new GetPerfilInput { id = id }, cancellationToken);
             return Ok(response);
         }
 

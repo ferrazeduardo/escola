@@ -1,9 +1,6 @@
 using MediatR;
-using Usuario.Application.UseCases.UsuarioUseCase.AddPerfilUsuarioRede;
 using Usuario.Application.UseCases.UsuarioUseCase.Save;
-using Usuario.Domain.Entity;
 using Usuario.Domain.Interface;
-using Usuario.Domain.Interface.HttpClients;
 using Usuario.Domain.Interface.Repository;
 using Usuario.Domain.Interface.Service;
 using domain = Usuario.Domain.Entity;
@@ -12,9 +9,11 @@ namespace Usuario.Application.UseCases.Save;
 
 public class UsuarioSave : IRequestHandler<UsuarioSaveInput, UsuarioSaveOutput>
 {
-    private IUsuarioRepository _usuarioRepository;
-    private IUnitOfWork _unitOfWork;
-    private IAddPerfilUsuarioRedeService _addPerfilUsuarioRedeService;
+    private const int PerfilAdministradorId = 1;
+
+    private readonly IUsuarioRepository _usuarioRepository;
+    private readonly IUnitOfWork _unitOfWork;
+    private readonly IAddPerfilUsuarioRedeService _addPerfilUsuarioRedeService;
 
     public UsuarioSave(IUsuarioRepository usuarioRepository, IUnitOfWork unitOfWork, IAddPerfilUsuarioRedeService addPerfilUsuarioRedeService)
     {
@@ -26,23 +25,14 @@ public class UsuarioSave : IRequestHandler<UsuarioSaveInput, UsuarioSaveOutput>
     public async Task<UsuarioSaveOutput> Handle(UsuarioSaveInput request, CancellationToken cancellationToken)
     {
         domain.Usuario usuario = new(request.nome, request.dataNascimento, request.cpf, request.email, request.senha, request.ehRaiz);
-        usuario.SetSalt();
         usuario.SetSenhaCriptografada();
 
+        if (usuario.ST_RAIZ)
+            await _addPerfilUsuarioRedeService.Executar(usuario, request.redeId, PerfilAdministradorId, cancellationToken);
+
         await _usuarioRepository.Inserir(usuario, cancellationToken);
-        if (usuario.ST_RAIZ) await _addPerfilUsuarioRedeService.Executar(new Domain.Entity.PerfilUsuarioRede()
-        {
-            ID_USUARIO = usuario.Id,
-            ID_REDE = request.redeId,
-            ID_PERFIL = 1
-        }, cancellationToken);
         await _unitOfWork.Commit(cancellationToken);
 
-
-
-        UsuarioSaveOutput usuarioSaveOutput = new();
-        usuarioSaveOutput.codigo = usuario.Id;
-        return usuarioSaveOutput;
+        return new UsuarioSaveOutput { codigo = usuario.Id };
     }
-
 }

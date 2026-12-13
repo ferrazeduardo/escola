@@ -21,17 +21,24 @@ namespace Usuario.Api.Controllers
         }
 
 
-        [HttpPost("obter")]
-        public async Task<IActionResult> Obter([FromBody] ObterInput obter)
+        [HttpGet("{id:int}")]
+        public async Task<IActionResult> Obter([FromRoute] int id, CancellationToken cancellationToken)
         {
-            var response = await _mediator.Send(obter);
+            var response = await _mediator.Send(new ObterInput { id = id }, cancellationToken);
             return Ok(response);
         }
 
-        [HttpPost("listar")]
-        public async Task<IActionResult> Listar([FromBody] ListarInput listar)
+        [HttpGet("cpf/{cpf}")]
+        public async Task<IActionResult> ObterPorCpf([FromRoute] string cpf, CancellationToken cancellationToken)
         {
-            var response = await _mediator.Send(listar);
+            var response = await _mediator.Send(new ObterInput { cpf = cpf }, cancellationToken);
+            return Ok(response);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Listar([FromQuery] ListarInput listar, CancellationToken cancellationToken)
+        {
+            var response = await _mediator.Send(listar, cancellationToken);
             return Ok(response);
         }
 

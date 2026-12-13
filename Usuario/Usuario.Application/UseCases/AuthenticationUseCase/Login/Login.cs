@@ -20,8 +20,8 @@ public class Login : IRequestHandler<LoginInput, LoginOutput>
     public async Task<LoginOutput> Handle(LoginInput request, CancellationToken cancellationToken)
     {
         var usuario = await _usuarioRepository.Obter(x => x.DS_EMAIL == request.login);
-        NotFoundException.IsNull(usuario, "Usuário não encontrado");
-        usuario.VerificarSenha(request.senha);
+        ExcecaoDeDominio.HaError(usuario is null, "Usuário ou senha inválidos");
+        usuario!.VerificarSenha(request.senha);
         var output = new LoginOutput();
         output.token = _tokenService.GerarToken(usuario);
         return output;

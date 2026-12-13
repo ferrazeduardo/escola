@@ -26,10 +26,10 @@ namespace Rede.Api.Controller
             return Ok(response);
         }
 
-        [HttpPost("obter")]
-        public async Task<IActionResult> Obter([FromBody] ObterRedeInput obterRedeInput)
+        [HttpGet("{id:int}")]
+        public async Task<IActionResult> Obter([FromRoute] int id, CancellationToken cancellationToken)
         {
-            var response = await _mediator.Send(obterRedeInput);
+            var response = await _mediator.Send(new ObterRedeInput { id = id }, cancellationToken);
             return Ok(response);
         }
 

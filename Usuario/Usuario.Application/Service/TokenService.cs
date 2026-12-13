@@ -1,32 +1,42 @@
-using System;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Security.Cryptography;
-using System.Text;
 using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
 using Usuario.Domain.Interface.Service;
 using domain = Usuario.Domain.Entity;
+
 namespace Usuario.Application.Service;
 
-public class TokenService : ITokenService
+public sealed class TokenService : ITokenService, IDisposable
 {
-    private string _secretKey;
-   private readonly SigningCredentials _credentials;
+    private readonly RSA _rsa;
+    private readonly SigningCredentials _credentials;
+    private readonly JwtSecurityTokenHandler _tokenHandler = new();
+
     public TokenService(IConfiguration configuration)
     {
-        _secretKey = configuration["Jwt:Secret"];
+        var chave = configuration["Jwt:Secret"]
+            ?? throw new InvalidOperationException("Configuração 'Jwt:Secret' não encontrada");
+
+        _rsa = RSA.Create();
+        ImportarChavePrivada(_rsa, chave);
+        _credentials = new SigningCredentials(new RsaSecurityKey(_rsa), SecurityAlgorithms.RsaSha256);
+    }
+
+    private static void ImportarChavePrivada(RSA rsa, string chave)
+    {
+        if (File.Exists(chave))
+            chave = File.ReadAllText(chave);
+
+        if (chave.Contains("-----BEGIN"))
+            rsa.ImportFromPem(chave);
+        else
+            rsa.ImportPkcs8PrivateKey(Convert.FromBase64String(chave), out _);
     }
 
     public string GerarToken(domain.Usuario usuario)
     {
-
-        var key = _secretKey ?? throw new InvalidOperationException("Chave invalida");
-
-        var rsa = RSA.Create();
-        rsa.ImportFromPem(File.ReadAllText(key));
-        var credentials = new SigningCredentials(new RsaSecurityKey(rsa),SecurityAlgorithms.RsaSha256);
-
         var claims = new[]
         {
             new Claim("userId", usuario.Id.ToString()),
@@ -37,10 +47,10 @@ public class TokenService : ITokenService
         var token = new JwtSecurityToken(
             claims: claims,
             expires: DateTime.UtcNow.AddHours(2),
-            signingCredentials: credentials
-        );
+            signingCredentials: _credentials);
 
-        return new JwtSecurityTokenHandler()
-            .WriteToken(token);
+        return _tokenHandler.WriteToken(token);
     }
+
+    public void Dispose() => _rsa.Dispose();
 }

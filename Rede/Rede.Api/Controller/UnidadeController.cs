@@ -27,15 +27,15 @@ namespace Rede.Api.Controller
         }
 
     
-        [HttpPost("obter")]
-        public async Task<IActionResult> Get([FromQuery] GetUnidadeInput input, CancellationToken cancellationToken)
+        [HttpGet("{id:int}")]
+        public async Task<IActionResult> Get([FromRoute] int id, CancellationToken cancellationToken)
         {
-            var result = await _mediator.Send(input, cancellationToken);
+            var result = await _mediator.Send(new GetUnidadeInput { id = id }, cancellationToken);
             return Ok(result);
         }   
 
-        [HttpPost("listar")]
-        public async Task<IActionResult> List([FromBody] ListUnidadeInput input, CancellationToken cancellationToken)
+        [HttpGet]
+        public async Task<IActionResult> List([FromQuery] ListUnidadeInput input, CancellationToken cancellationToken)
         {
             var result = await _mediator.Send(input, cancellationToken);
             return Ok(result);
