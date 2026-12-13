@@ -7,6 +7,7 @@ import { LoginRequest, LoginResponse } from '../models/auth.model';
 interface TokenClaims {
   userId?: string;
   email?: string;
+  redeId?: string; // rede ativa (claim "redeId" do JWT)
   exp?: number;
   permissoes?: string[]
 }
@@ -24,6 +25,12 @@ export class AuthService {
   });
 
   readonly currentUser = computed(() => this.decodeToken(this.tokenSignal()));
+
+  /** Rede ativa do usuário logado, vinda do token. */
+  readonly redeId = computed(() => {
+    const id = Number(this.currentUser()?.redeId);
+    return Number.isFinite(id) && id > 0 ? id : null;
+  });
 
   constructor(private readonly http: HttpClient) { }
 

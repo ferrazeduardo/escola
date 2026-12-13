@@ -19,6 +19,11 @@ export const routes: Routes = [
     loadComponent: () => import('./layout/layout.component').then((m) => m.LayoutComponent),
     children: [
        { path: 'dashboard', loadComponent: () => import('./features/dashboard/dashboard').then((m) => m.Dashboard) },
+      {
+        path: 'sistema/usuario/cadastrar',
+        loadComponent: () =>
+          import('./features/cadastro-usuario/cadastro-usuario.component').then((m) => m.CadastroUsuarioComponent),
+      },
       // { path: 'academico/alunos/novo', loadComponent: () => import('./features/academico/cadastro-aluno/cadastro-aluno').then((m) => m.CadastroAluno) },
       // { path: 'academico/matricula',   loadComponent: () => import('./features/academico/matricula/matricula').then((m) => m.Matricula) },
       // { path: 'academico/turmas/nova', loadComponent: () => import('./features/academico/criar-turma/criar-turma').then((m) => m.CriarTurma) },
