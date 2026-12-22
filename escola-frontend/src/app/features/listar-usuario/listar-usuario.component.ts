@@ -5,6 +5,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { ProblemDetailsResponse } from '../../core/models/problemDetailsResponse';
 import { UsuarioListResponse } from '../../core/models/UsuarioListResponse';
 import { DatePipe } from '@angular/common';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-listar-usuario',
@@ -13,14 +14,9 @@ import { DatePipe } from '@angular/common';
   imports: [DatePipe],
 })
 export class ListarUsuarioComponent implements OnInit {
-vincularPerfil(arg0: number) {
-throw new Error('Method not implemented.');
-}
-editar(arg0: number) {
-throw new Error('Method not implemented.');
-}
   private readonly fb = inject(FormBuilder);
   private readonly usuarioService = inject(UsuarioService);
+  private readonly router = inject(Router);
   readonly form = this.fb.group({
     nome: ['', [Validators.required, Validators.maxLength(150)]],
   });
@@ -66,6 +62,14 @@ throw new Error('Method not implemented.');
         this.errorMessage.set(this.resolveError(err))
       }
     })
+  }
+
+  editar(id: number): void {
+    this.router.navigate(['/sistema/usuario/editar', id]);
+  }
+
+  vincularPerfil(id: number): void {
+    this.router.navigate(['/sistema/perfil/vincular', id]);
   }
 
   private resolveError(err: HttpErrorResponse): string {

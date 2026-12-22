@@ -24,6 +24,16 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./features/cadastro-usuario/cadastro-usuario.component').then((m) => m.CadastroUsuarioComponent),
       },
+      {
+        path: 'sistema/usuario/editar/:id',
+        loadComponent: () =>
+          import('./features/cadastro-usuario/cadastro-usuario.component').then((m) => m.CadastroUsuarioComponent),
+      },
+      {
+        path: 'sistema/usuario/listar',
+        loadComponent: () =>
+          import('./features/listar-usuario/listar-usuario.component').then((m) => m.ListarUsuarioComponent),
+      },
       // { path: 'academico/alunos/novo', loadComponent: () => import('./features/academico/cadastro-aluno/cadastro-aluno').then((m) => m.CadastroAluno) },
       // { path: 'academico/matricula',   loadComponent: () => import('./features/academico/matricula/matricula').then((m) => m.Matricula) },
       // { path: 'academico/turmas/nova', loadComponent: () => import('./features/academico/criar-turma/criar-turma').then((m) => m.CriarTurma) },
