@@ -1,3 +1,4 @@
+import { SearchOrder } from '../../core/enum/searchOrder';
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
 import { UsuarioService } from '../../core/services/usuario.service';

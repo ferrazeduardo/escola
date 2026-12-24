@@ -1,4 +1,4 @@
-enum SearchOrder {
+export enum SearchOrder {
     Asc,
     Desc
 }

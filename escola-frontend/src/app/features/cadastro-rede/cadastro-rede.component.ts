@@ -29,7 +29,7 @@ export class CadastroRedeComponent implements OnInit {
   readonly etapas = ['Rede', 'Usuário raiz'];
   /** 0 = rede, 1 = usuário raiz */
   readonly etapa = signal(0);
-  private readonly codigoRede = signal<number | null>(null);
+  protected readonly codigoRede = signal<number | null>(null);
 
   onUsuarioCadastrado(_codigo: number): void {
     this.successMessage.set('Cadastro concluído com sucesso! Redirecionando para o login...');
