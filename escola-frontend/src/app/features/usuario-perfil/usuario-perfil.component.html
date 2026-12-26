@@ -1,3 +1,45 @@
-<p>
-  usuario-perfil works!
-</p>
+<div class="mx-auto w-full max-w-lg">
+  <h2 class="text-2xl font-bold text-gray-800">Perfis do usuário</h2>
+  <p class="mt-2 text-sm text-slate-500">Selecione os perfis que o usuário terá no sistema.</p>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" class="mt-8 space-y-5" novalidate>
+    @if (errorMessage()) {
+    <div class="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+      {{ errorMessage() }}
+    </div>
+    }
+
+    @if (successMessage()) {
+    <div class="rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700">
+      {{ successMessage() }}
+    </div>
+    }
+
+    <div>
+      <label for="perfis" class="block text-sm font-medium text-slate-700">Perfis</label>
+      <ng-select
+        labelForId="perfis"
+        class="mt-1.5 text-sm"
+        formControlName="perfilIds"
+        [items]="perfis()"
+        bindLabel="descricao"
+        bindValue="id"
+        [multiple]="true"
+        [closeOnSelect]="false"
+        placeholder="Selecione os perfis"
+        notFoundText="Nenhum perfil encontrado"
+      />
+      @if (form.controls.perfilIds.invalid && form.controls.perfilIds.touched) {
+      <p class="mt-1.5 text-xs text-red-600">Selecione ao menos um perfil.</p>
+      }
+    </div>
+
+    <button
+      type="submit"
+      [disabled]="isLoading()"
+      class="flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-indigo-600 to-violet-600 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:from-indigo-500 hover:to-violet-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 disabled:cursor-not-allowed disabled:opacity-70"
+    >
+      {{ isLoading() ? 'Aguarde...' : 'Salvar' }}
+    </button>
+  </form>
+</div>

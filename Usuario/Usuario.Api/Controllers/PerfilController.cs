@@ -32,6 +32,7 @@ namespace Usuario.Api.Controllers
             var response = await _mediator.Send(new ListPerfilInput(), cancellationToken);
             return Ok(response);
         }
+        
         [HttpGet("{id:int}")]
         public async Task<IActionResult> Get([FromRoute] int id, CancellationToken cancellationToken)
         {
